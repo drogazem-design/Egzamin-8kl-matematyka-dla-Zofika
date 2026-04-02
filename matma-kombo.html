@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/>
+<title>Matma E8 — Zosia 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --acc:#7c3aed;--acc2:#ec4899;--acc-l:#ede9fe;--acc2-l:#fce7f3;
+  --gold:#f59e0b;--gold-l:#fef3c7;
+  --teal:#10b981;--teal-l:#d1fae5;
+  --blue:#3b82f6;--blue-l:#dbeafe;
+  --orange:#f97316;--orange-l:#ffedd5;
+  --green:#10b981;--green-l:#d1fae5;
+  --ok:#16a34a;--ok-bg:#f0fdf4;
+  --err:#dc2626;--err-bg:#fef2f2;
+  --bg:#f5f3ff;--card:#fff;--card2:#faf8ff;
+  --text:#1a0a2e;--muted:#6b5588;--faint:#b09cc8;
+  --border:#e4d9f5;--divider:#ede4f9;
+  --sh:0 2px 12px rgba(124,58,237,.1);
+  --sh2:0 6px 24px rgba(124,58,237,.16);
+  --r:14px;--r2:20px;
+  --nav-h:64px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme=dark]{
+  --bg:#0f0a1a;--card:#180e2a;--card2:#201535;
+  --text:#f0e8ff;--muted:#b89fd4;--faint:#7259a0;
+  --border:#3d2a5c;--divider:#2d1f44;
+  --acc:#a78bfa;--acc2:#f472b6;--acc-l:#2e1b5c;--acc2-l:#4a1635;
+  --gold:#fbbf24;--gold-l:#3d2e0a;
+  --teal:#34d399;--teal-l:#052e1a;
+  --blue:#60a5fa;--blue-l:#0c2148;
+  --ok:#4ade80;--ok-bg:#052e1a;
+  --err:#f87171;--err-bg:#3c0a0a;
+  --sh:0 2px 12px rgba(0,0,0,.3);--sh2:0 6px 24px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;transition:background .2s,color .2s;}
+
+/* ── HEADER ── */
+.hdr{background:var(--acc);color:#fff;padding:12px 16px 10px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(124,58,237,.35);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.hdr-logo{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;gap:6px;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.xp-chip{background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800;}
+.theme-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:none;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:16px;transition:background .2s;}
+.theme-btn:hover{background:rgba(255,255,255,.25);}
+.streak-chip{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px;}
+
+/* XP bar */
+.xp-bar-row{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.xp-lv{font-size:11px;opacity:.85;white-space:nowrap;font-weight:700;}
+.xp-bar-wrap{flex:1;height:7px;background:rgba(255,255,255,.25);border-radius:7px;overflow:hidden;}
+.xp-bar-fill{height:100%;background:#fff;border-radius:7px;transition:width .5s ease;}
+.xp-pts{font-size:11px;font-weight:800;white-space:nowrap;}
+
+/* countdown strip */
+.cd-strip{background:var(--gold-l);border-bottom:1px solid #fde68a;padding:7px 16px;display:flex;align-items:center;justify-content:space-between;}
+.cd-days{font-size:22px;font-weight:900;color:var(--gold);}
+.cd-label{font-size:11px;color:#92400e;font-weight:700;}
+
+/* ── NAV ── */
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;padding:7px 0;padding-bottom:calc(7px + var(--safe-b));z-index:300;}
+.nitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;cursor:pointer;color:var(--muted);font-size:10px;font-weight:800;transition:color .15s;user-select:none;border:none;background:none;font-family:'Nunito Sans',sans-serif;}
+.nitem.active{color:var(--acc);}
+.nitem svg{width:22px;height:22px;}
+.nitem .nbadge{display:inline-block;background:var(--acc);color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:10px;margin-left:2px;line-height:1.4;}
+
+/* ── SECTIONS ── */
+.sec{display:none;padding:14px 14px calc(var(--nav-h) + var(--safe-b) + 20px);}
+.sec.active{display:block;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--sh);}
+.card+.card{margin-top:10px;}
+
+/* ── PROGRESS CARD ── */
+.prog-card{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:var(--r2);padding:20px;margin-bottom:14px;box-shadow:var(--sh2);}
+.prog-title{font-size:13px;font-weight:700;opacity:.85;margin-bottom:4px;}
+.prog-pct{font-family:'Nunito',sans-serif;font-size:36px;font-weight:900;line-height:1;}
+.prog-bar-wrap{height:8px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden;margin:10px 0 6px;}
+.prog-bar-fill{height:100%;background:#fff;border-radius:8px;transition:width .6s cubic-bezier(.16,1,.3,1);}
+.prog-meta{font-size:12px;opacity:.85;}
+.xp-badge-big{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800;margin-top:8px;}
+
+/* ── WEEK CARDS ── */
+.week-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh);}
+.week-hdr{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none;transition:background .15s;}
+.week-hdr:hover,.week-hdr:active{background:var(--card2);}
+.wnum{width:42px;height:42px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;}
+.winfo{flex:1;}
+.winfo h3{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;margin-bottom:2px;line-height:1.2;}
+.wdates{font-size:11px;color:var(--muted);}
+.wside{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.wmini-bar{width:70px;height:5px;background:var(--card2);border-radius:5px;overflow:hidden;}
+.wmini-fill{height:100%;border-radius:5px;transition:width .5s ease;}
+.wpct{font-size:10px;color:var(--muted);font-weight:700;}
+.wchev{color:var(--faint);transition:transform .2s;flex-shrink:0;}
+.week-card.open .wchev{transform:rotate(180deg);}
+.week-body{display:none;padding:0 14px 14px;border-top:1px solid var(--divider);}
+.week-card.open .week-body{display:block;}
+.wfocus{display:flex;align-items:flex-start;gap:8px;background:var(--card2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:12px;color:var(--muted);line-height:1.6;}
+.wfocus strong{color:var(--acc);font-weight:800;}
+
+/* ── TASKS ── */
+.task-list{list-style:none;}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--divider);transition:opacity .2s;}
+.task-item:last-child{border-bottom:none;}
+.task-item.done{opacity:.45;}
+.task-item.done .task-txt{text-decoration:line-through;color:var(--muted);}
+.task-chk{width:24px;height:24px;flex-shrink:0;margin-top:1px;border:2px solid var(--border);border-radius:7px;background:var(--card);display:grid;place-items:center;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.task-chk:hover,.task-chk:active{border-color:var(--acc);background:var(--acc-l);}
+.task-item.done .task-chk{background:var(--acc);border-color:var(--acc);}
+.chk-ico{display:none;color:#fff;}
+.task-item.done .chk-ico{display:block;}
+.task-cnt{flex:1;}
+.task-txt{font-size:13px;color:var(--text);margin-bottom:4px;line-height:1.5;}
+.task-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.ttag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;}
+.ta{background:var(--blue-l);color:var(--blue);}
+.tt{background:var(--acc-l);color:var(--acc);}
+.tz{background:var(--acc2-l);color:var(--acc2);}
+.tp{background:var(--orange-l);color:var(--orange);}
+.tw{background:var(--gold-l);color:#92400e;}
+.task-xp{font-size:11px;font-weight:900;color:var(--gold);white-space:nowrap;padding-top:2px;}
+
+/* ── ARKUSZE ── */
+.ark-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;}
+.ark-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;}
+.ark-year{font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:var(--acc);}
+.ark-type{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;width:fit-content;margin:3px 0;}
+.ark-gl{background:var(--acc-l);color:var(--acc);}
+.ark-dd{background:var(--acc2-l);color:var(--acc2);}
+.ark-pts{font-size:10px;color:var(--muted);margin-bottom:6px;}
+.ark-links{display:flex;gap:5px;}
+.ark-link{flex:1;text-align:center;font-size:11px;font-weight:800;padding:5px 2px;border-radius:8px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .15s;}
+.ark-link:hover,.ark-link:active{background:var(--acc-l);color:var(--acc);border-color:var(--acc);}
+
+/* ── SKILL TREE ── */
+.tree-intro{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.tree-layer{margin-bottom:20px;}
+.lv-hdr{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.lv-badge{background:var(--acc);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:20px;}
+.lv-title{font-size:12px;font-weight:700;color:var(--muted);}
+.tree-nodes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.skill-node{border-radius:var(--r);padding:12px 10px;cursor:pointer;transition:all .18s;border:2px solid transparent;position:relative;user-select:none;background:var(--card);box-shadow:var(--sh);}
+.skill-node:active{transform:scale(.97);}
+.skill-node.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.7);}
+.skill-node.done{border-color:var(--teal);}
+.skill-node.active-node{border-color:var(--acc);}
+.sn-ico{font-size:20px;margin-bottom:5px;}
+.sn-name{font-size:11px;font-weight:900;line-height:1.3;margin-bottom:3px;font-family:'Nunito',sans-serif;}
+.sn-sub{font-size:10px;color:var(--muted);}
+.sn-prog{margin-top:6px;height:4px;background:var(--border);border-radius:4px;overflow:hidden;}
+.sn-fill{height:100%;border-radius:4px;background:var(--teal);transition:width .4s;}
+.sn-lock{position:absolute;top:8px;right:8px;font-size:13px;}
+
+/* ── QUESTIONS ── */
+.qcrd{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;box-shadow:var(--sh);}
+.qmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
+.qdiff{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:800;}
+.de{background:#f0fdf4;color:#16a34a;} .dm{background:#fef3c7;color:#d97706;} .dh{background:#fef2f2;color:#dc2626;}
+.qyr{font-size:10px;color:var(--muted);margin-left:auto;}
+.qtxt{font-size:14px;line-height:1.65;margin-bottom:14px;font-weight:700;font-family:'Nunito',sans-serif;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{border:2px solid var(--border);border-radius:11px;padding:12px 14px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:9px;font-size:13px;background:var(--card);user-select:none;min-height:48px;-webkit-tap-highlight-color:transparent;}
+.opt .lt{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;transition:all .15s;}
+.opt:hover,.opt:active{border-color:var(--acc);background:var(--acc-l);}
+.opt:hover .lt,.opt:active .lt{border-color:var(--acc);color:var(--acc);}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);}
+.opt.ok .lt{border-color:var(--ok);background:var(--ok);color:#fff;}
+.opt.ng{border-color:var(--err);background:var(--err-bg);}
+.opt.ng .lt{border-color:var(--err);background:var(--err);color:#fff;}
+.opt.dis{cursor:default;}
+.opt.dis:hover,.opt.dis:active{border-color:var(--border);background:var(--card);}
+.opt.dis.ok:hover,.opt.dis.ok:active{border-color:var(--ok);background:var(--ok-bg);}
+.opt.dis.ng:hover,.opt.dis.ng:active{border-color:var(--err);background:var(--err-bg);}
+.fb{margin-top:10px;padding:11px 13px;border-radius:10px;display:none;font-size:13px;line-height:1.6;}
+.fb.show{display:block;}
+.fb.okfb{background:var(--ok-bg);border:1px solid #bbf7d0;color:#15803d;}
+.fb.ngfb{background:var(--err-bg);border:1px solid #fecaca;color:#b91c1c;}
+.fb .ft{font-weight:900;font-size:14px;margin-bottom:3px;font-family:'Nunito',sans-serif;}
+.fb .fe{color:var(--text);margin-top:6px;font-size:12px;background:rgba(255,255,255,.6);padding:8px;border-radius:8px;}
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--acc);cursor:pointer;margin-bottom:10px;padding:6px 0;user-select:none;border:none;background:none;font-family:'Nunito Sans',sans-serif;}
+.topic-hdr{background:var(--acc);color:#fff;border-radius:var(--r);padding:14px;margin-bottom:12px;}
+.topic-hdr h2{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;margin-bottom:3px;}
+.topic-hdr .meta{font-size:12px;opacity:.85;}
+
+/* ── FLASHCARD MODE ── */
+.flash-mode-banner{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:var(--r);padding:14px;margin-bottom:12px;color:#fff;display:flex;align-items:center;justify-content:space-between;}
+.flash-mode-banner h3{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;}
+.flash-mode-banner p{font-size:11px;opacity:.85;margin-top:2px;}
+.btn-flash{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:12px;font-weight:900;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:'Nunito',sans-serif;-webkit-tap-highlight-color:transparent;}
+.btn-flash:active{background:rgba(255,255,255,.35);}
+
+/* ── FLASHCARD ── */
+.flashcard-wrap{display:none;}
+.flashcard-wrap.active{display:block;}
+.fc-progress{font-size:12px;color:var(--muted);font-weight:700;text-align:center;margin-bottom:10px;}
+.fc-bar-wrap{height:5px;background:var(--border);border-radius:5px;overflow:hidden;margin-bottom:16px;}
+.fc-bar-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:5px;transition:width .3s;}
+.flashcard{background:var(--card);border:2px solid var(--border);border-radius:var(--r2);padding:28px 20px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;box-shadow:var(--sh2);user-select:none;position:relative;-webkit-tap-highlight-color:transparent;}
+.flashcard.flipped{background:var(--acc-l);border-color:var(--acc);}
+.fc-q{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;line-height:1.4;color:var(--text);}
+.fc-hint{font-size:11px;color:var(--faint);margin-top:10px;font-weight:700;}
+.fc-answer{display:none;margin-top:14px;width:100%;}
+.flashcard.flipped .fc-answer{display:block;}
+.flashcard.flipped .fc-q-wrap{display:none;}
+.fc-a-label{font-size:10px;font-weight:900;color:var(--acc);letter-spacing:.08em;margin-bottom:6px;}
+.fc-a-text{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--text);line-height:1.5;}
+.fc-explain{font-size:12px;color:var(--muted);margin-top:8px;background:rgba(124,58,237,.07);padding:8px 10px;border-radius:8px;text-align:left;}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.fc-btn{padding:12px;border-radius:var(--r);font-size:13px;font-weight:900;border:none;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.fc-btn-no{background:var(--err-bg);color:var(--err);}
+.fc-btn-yes{background:var(--ok-bg);color:var(--ok);}
+.fc-btn-no:active{background:#fecaca;}
+.fc-btn-yes:active{background:#bbf7d0;}
+.fc-skip-btn{width:100%;padding:10px;border-radius:var(--r);font-size:13px;font-weight:800;border:1px solid var(--border);cursor:pointer;background:var(--card);color:var(--muted);margin-top:8px;font-family:'Nunito Sans',sans-serif;-webkit-tap-highlight-color:transparent;}
+.fc-result{text-align:center;padding:30px 10px;}
+.fc-result .big{font-size:52px;font-weight:900;font-family:'Nunito',sans-serif;color:var(--acc);}
+.fc-result p{color:var(--muted);font-size:14px;margin-top:6px;}
+.fc-result-btn{background:var(--acc);color:#fff;padding:12px 28px;border-radius:var(--r);font-size:14px;font-weight:900;border:none;cursor:pointer;margin-top:14px;font-family:'Nunito',sans-serif;}
+
+/* ── QUIZ ── */
+.qz-banner{background:var(--acc);color:#fff;border-radius:var(--r);padding:20px;text-align:center;margin-bottom:16px;}
+.qz-banner .sc{font-family:'Nunito',sans-serif;font-size:48px;font-weight:900;}
+.qz-banner .sub{font-size:14px;opacity:.85;margin-top:3px;}
+
+/* ── TIPS ── */
+.tip-sec-hdr{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;margin:16px 0 8px;color:var(--text);}
+.tipcrd{background:var(--gold-l);border:1px solid #fde68a;border-radius:var(--r);padding:13px;margin-bottom:8px;}
+.tipcrd h3{font-size:12px;font-weight:900;margin-bottom:4px;color:#92400e;font-family:'Nunito',sans-serif;}
+.tipcrd p{font-size:11px;color:#78350f;line-height:1.6;}
+.tipcrd code{font-family:'Courier New',monospace;background:rgba(255,255,255,.75);padding:5px 9px;border-radius:7px;display:block;margin:5px 0;font-size:11px;color:#1a1a2e;white-space:pre-line;}
+
+/* ── BADGES ── */
+.badges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.badge-card{background:var(--card);border-radius:var(--r);padding:12px 8px;text-align:center;border:1.5px solid var(--border);box-shadow:var(--sh);}
+.badge-card.earned{border-color:var(--gold);background:var(--gold-l);}
+.badge-card.locked-b{opacity:.35;filter:grayscale(.8);}
+.badge-ico{font-size:28px;margin-bottom:5px;}
+.badge-name{font-size:10px;font-weight:900;line-height:1.3;color:var(--text);font-family:'Nunito',sans-serif;}
+.badge-desc{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.4;}
+
+/* ── BTN ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:var(--r);font-size:14px;font-weight:900;cursor:pointer;border:none;transition:all .15s;width:100%;margin-top:10px;font-family:'Nunito',sans-serif;-webkit-tap-highlight-color:transparent;}
+.btn-p{background:var(--acc);color:#fff;}
+.btn-p:active{filter:brightness(.9);}
+.btn-s{background:var(--card);color:var(--acc);border:2px solid var(--acc);}
+
+/* ── EXAM TIPS CARD ── */
+.exam-strategy{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:var(--r2);padding:18px;color:#fff;margin-bottom:14px;}
+.exam-strategy h3{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;margin-bottom:10px;}
+.exam-tips-list{display:flex;flex-direction:column;gap:6px;}
+.exam-tip-row{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;}
+.exam-tip-num{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;opacity:.45;min-width:18px;}
+
+/* ── TOAST & CONFETTI ── */
+#toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 20px;border-radius:20px;font-size:13px;font-weight:800;z-index:1000;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.show{display:flex;}
+.modal{background:var(--card);border-radius:var(--r2);padding:28px 20px;text-align:center;max-width:300px;width:100%;}
+.modal .big-ico{font-size:56px;margin-bottom:10px;}
+.modal h2{font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;margin-bottom:7px;}
+.modal p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+
+/* ── XP POP ── */
+@keyframes xpPop{0%{opacity:0;transform:translateY(0) scale(.8)}30%{opacity:1;transform:translateY(-20px) scale(1.1)}80%{opacity:1;transform:translateY(-30px)}100%{opacity:0;transform:translateY(-40px)}}
+.xp-pop{position:fixed;pointer-events:none;font-size:15px;font-weight:900;color:var(--gold);z-index:999;animation:xpPop .9s ease forwards;font-family:'Nunito',sans-serif;}
+
+/* section label */
+.sec-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:10px;}
+
+/* plan overview chip */
+.plan-mode-row{display:flex;gap:8px;margin-bottom:14px;}
+.mode-chip{flex:1;background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:10px;text-align:center;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.mode-chip.active{background:var(--acc-l);border-color:var(--acc);}
+.mode-chip .mc-ico{font-size:22px;margin-bottom:3px;}
+.mode-chip .mc-name{font-size:11px;font-weight:800;color:var(--text);font-family:'Nunito',sans-serif;}
+.mode-chip.active .mc-name{color:var(--acc);}
+
+/* quote */
+.motivate{background:var(--card);border-left:3px solid var(--acc);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.6;}
+
+/* frequency table */
+.freq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px;}
+.freq-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;}
+.freq-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.freq-name{flex:1;font-size:11px;font-weight:700;}
+.freq-bar-w{width:50px;height:4px;background:var(--card2);border-radius:4px;overflow:hidden;}
+.freq-bar-f{height:100%;border-radius:4px;}
+.freq-pts{font-size:10px;color:var(--muted);font-weight:700;min-width:30px;text-align:right;}
+
+/* empty state */
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty-state .ico{font-size:42px;margin-bottom:10px;}
+
+@media(max-width:380px){
+  .fc-q{font-size:15px;}
+  .ark-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div id="toast"></div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo">π Matma E8</div>
+    <div class="hdr-right">
+      <div class="streak-chip" id="streakChip">🔥 <span id="streakCount">0</span></div>
+      <div class="xp-chip" id="xpChip">⭐ 0 XP</div>
+      <button class="theme-btn" id="themeBtn" aria-label="Zmień motyw">🌙</button>
+    </div>
+  </div>
+  <div class="xp-bar-row">
+    <span class="xp-lv" id="lvLabel">Poziom 1</span>
+    <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBar" style="width:0%"></div></div>
+    <span class="xp-pts" id="xpPts">0 / 100</span>
+  </div>
+</header>
+
+<div class="cd-strip">
+  <div><div class="cd-days" id="cdDays">—</div><div class="cd-label">dni do egzaminu (12 maja)</div></div>
+  <div id="cdMsg" style="font-size:11px;color:#92400e;font-weight:700;text-align:right;line-height:1.4;max-width:120px;"></div>
+</div>
+
+<!-- MAIN SECTIONS -->
+<!-- PLAN -->
+<section class="sec active" id="sec-plan">
+  <div class="prog-card">
+    <div class="prog-title">Twój postęp — 6 tygodni</div>
+    <div class="prog-pct" id="planPct">0%</div>
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" id="planBar" style="width:0%"></div></div>
+    <div class="prog-meta" id="planMeta">0 z 42 zadań ukończonych</div>
+    <div class="xp-badge-big" id="planXP">⭐ 0 XP zdobyte</div>
+  </div>
+
+  <!-- Motivation -->
+  <div class="motivate" id="motivate">Matematyka to nie talent. To trening. Zacznij od pierwszego zadania. 💜</div>
+
+  <!-- Freq -->
+  <div class="sec-label">Co najczęściej na egzaminie</div>
+  <div class="freq-grid">
+    <div class="freq-row"><div class="freq-dot" style="background:var(--acc)"></div><span class="freq-name">Procenty</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:95%;background:var(--acc)"></div></div><span class="freq-pts">wysoka</span></div>
+    <div class="freq-row"><div class="freq-dot" style="background:var(--acc2)"></div><span class="freq-name">Równania</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:90%;background:var(--acc2)"></div></div><span class="freq-pts">wysoka</span></div>
+    <div class="freq-row"><div class="freq-dot" style="background:var(--blue)"></div><span class="freq-name">Geometria</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:85%;background:var(--blue)"></div></div><span class="freq-pts">wysoka</span></div>
+    <div class="freq-row"><div class="freq-dot" style="background:var(--orange)"></div><span class="freq-name">Proporcje</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:80%;background:var(--orange)"></div></div><span class="freq-pts">wysoka</span></div>
+    <div class="freq-row"><div class="freq-dot" style="background:var(--gold)"></div><span class="freq-name">Funkcje</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:70%;background:var(--gold)"></div></div><span class="freq-pts">średnia</span></div>
+    <div class="freq-row"><div class="freq-dot" style="background:var(--teal)"></div><span class="freq-name">Bryły</span><div class="freq-bar-w"><div class="freq-bar-f" style="width:65%;background:var(--teal)"></div></div><span class="freq-pts">średnia</span></div>
+  </div>
+
+  <!-- WEEKS -->
+  <div class="sec-label">Plan tygodniowy</div>
+  <div id="weekContainer"></div>
+
+  <!-- EXAM STRATEGY -->
+  <div class="exam-strategy">
+    <h3>🎯 Strategia na 12 maja</h3>
+    <div class="exam-tips-list">
+      <div class="exam-tip-row"><span class="exam-tip-num">01</span><span>Przeczytaj CAŁY arkusz (3 min). Zaznacz łatwe.</span></div>
+      <div class="exam-tip-row"><span class="exam-tip-num">02</span><span>Zacznij od zamkniętych — szybkie punkty.</span></div>
+      <div class="exam-tip-row"><span class="exam-tip-num">03</span><span>Zadania otwarte: ZAWSZE zapisuj tok!</span></div>
+      <div class="exam-tip-row"><span class="exam-tip-num">04</span><span>Geometria? Rysuj szkic — zawsze!</span></div>
+      <div class="exam-tip-row"><span class="exam-tip-num">05</span><span>Sprawdzaj jednostki: cm² ≠ m². Częsty błąd!</span></div>
+      <div class="exam-tip-row"><span class="exam-tip-num">06</span><span>Ostatnie 7 min? Wróć do trudnych.</span></div>
+    </div>
+  </div>
+
+  <!-- ARKUSZE -->
+  <div class="sec-label">Arkusze CKE — szybki dostęp</div>
+  <div class="ark-grid">
+    <div class="ark-item"><div class="ark-year">2025</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">30 pkt · 125 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2025-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2025-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2024</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">25 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2024-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2024-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2024</div><span class="ark-type ark-dd">Dodatkowy</span><div class="ark-pts">25 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2024-czerwiec-egzamin-osmoklasisty-dodatkowy.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2024-czerwiec-egzamin-osmoklasisty-dodatkowy-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2023</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">25 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2023-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2023-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2022</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">25 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2022-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2022-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2021</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">25 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2021-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2021-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2020</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">30 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2020-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2020-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+    <div class="ark-item"><div class="ark-year">2019</div><span class="ark-type ark-gl">Główny</span><div class="ark-pts">30 pkt · 100 min</div><div class="ark-links"><a href="https://arkusze.pl/osmoklasisty/matematyka-2019-egzamin-osmoklasisty.pdf" target="_blank" class="ark-link">Arkusz</a><a href="https://arkusze.pl/osmoklasisty/matematyka-2019-egzamin-osmoklasisty-odpowiedzi.pdf" target="_blank" class="ark-link">Klucz</a></div></div>
+  </div>
+</section>
+
+<!-- ĆWICZ -->
+<section class="sec" id="sec-cwicz">
+  <!-- flashcard mode banner -->
+  <div class="flash-mode-banner">
+    <div>
+      <h3>🚌 Tryb "w drodze"</h3>
+      <p>Fiszki bez kartki — idealne na telefon</p>
+    </div>
+    <button class="btn-flash" id="startFlashBtn">Zacznij →</button>
+  </div>
+
+  <!-- FLASHCARD WRAPPER -->
+  <div class="flashcard-wrap" id="flashWrap">
+    <div class="fc-progress" id="fcProg">1 / 20</div>
+    <div class="fc-bar-wrap"><div class="fc-bar-fill" id="fcBar" style="width:5%"></div></div>
+    <div class="flashcard" id="flashcard">
+      <div class="fc-q-wrap">
+        <div class="fc-q" id="fcQ">Ładowanie...</div>
+        <div class="fc-hint">Dotknij żeby zobaczyć odpowiedź 👆</div>
+      </div>
+      <div class="fc-answer">
+        <div class="fc-a-label">ODPOWIEDŹ</div>
+        <div class="fc-a-text" id="fcA"></div>
+        <div class="fc-explain" id="fcE"></div>
+      </div>
+    </div>
+    <div class="fc-btns" id="fcBtns" style="display:none;">
+      <button class="fc-btn fc-btn-no" id="fcNo">✗ Nie wiedziałam</button>
+      <button class="fc-btn fc-btn-yes" id="fcYes">✓ Wiedziałam!</button>
+    </div>
+    <button class="fc-skip-btn" id="fcSkip">→ Pomiń</button>
+    <div class="fc-result" id="fcResult" style="display:none;">
+      <div class="big" id="fcResScore">—</div>
+      <p id="fcResMsg"></p>
+      <button class="fc-result-btn" id="fcResBtn">Jeszcze raz 🔄</button>
+    </div>
+  </div>
+
+  <!-- SKILL TREE -->
+  <div id="treeWrap">
+    <p class="tree-intro">Każdy temat odblokuje następne. Zacznij od fundamentów!</p>
+    <div id="treeContainer"></div>
+  </div>
+
+  <!-- TOPIC PRACTICE -->
+  <div id="practiceWrap" style="display:none;">
+    <button class="back-btn" id="backBtn">← Wróć do ścieżki</button>
+    <div class="topic-hdr" id="topicHdr"></div>
+    <div id="questionList"></div>
+  </div>
+</section>
+
+<!-- EGZAMIN -->
+<section class="sec" id="sec-egzamin">
+  <div id="quizStart">
+    <div style="text-align:center;padding:24px 0 16px;">
+      <div style="font-size:52px;margin-bottom:8px;">📝</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;margin-bottom:6px;">Próbny Egzamin CKE</div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">20 losowych zadań z różnych działów</p>
+    </div>
+    <div class="card" style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:.06em;">ZASADY:</div>
+      <ul style="font-size:13px;line-height:2;padding-left:16px;">
+        <li>20 zadań zamkniętych (jak część I CKE)</li>
+        <li>Każde za 1 punkt → max 20 pkt</li>
+        <li>Po odpowiedzi widzisz wyjaśnienie</li>
+        <li>Za każde poprawne → +15 XP</li>
+      </ul>
+    </div>
+    <button class="btn btn-p" id="startQuizBtn">Rozpocznij egzamin →</button>
+  </div>
+  <div id="quizActive" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:13px;color:var(--muted);font-weight:800;" id="qzProg">1/20</span>
+      <span style="font-size:14px;font-weight:900;color:var(--acc);" id="qzScore">0 pkt</span>
+    </div>
+    <div style="height:5px;background:var(--border);border-radius:5px;margin-bottom:16px;overflow:hidden;"><div id="qzBar" style="height:100%;background:var(--acc);border-radius:5px;transition:width .3s;width:0%;"></div></div>
+    <div id="qzQ"></div>
+    <button class="btn btn-s" style="margin-top:10px;" id="qzNext" disabled>Następne →</button>
+  </div>
+  <div id="quizResults" style="display:none;">
+    <div class="qz-banner"><div class="sc" id="qzFinal">0/20</div><div class="sub" id="qzMsg">Wynik</div></div>
+    <div id="qzReview"></div>
+    <button class="btn btn-s" id="resetQuizBtn" style="margin-top:8px;">↺ Nowy egzamin</button>
+  </div>
+</section>
+
+<!-- WZORY -->
+<section class="sec" id="sec-wzory">
+  <div id="tipsList"></div>
+</section>
+
+<!-- ODZNAKI -->
+<section class="sec" id="sec-odznaki">
+  <div class="prog-card" style="margin-bottom:14px;">
+    <div class="prog-title">Twoje osiągnięcia</div>
+    <div class="prog-pct" id="badgePct">0</div>
+    <div class="prog-meta">odznak zdobytych</div>
+  </div>
+  <div class="badges-grid" id="badgesGrid"></div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <button class="nitem active" id="nav-plan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Plan
+  </button>
+  <button class="nitem" id="nav-cwicz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg>
+    Ćwicz
+  </button>
+  <button class="nitem" id="nav-egzamin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+    Egzamin
+  </button>
+  <button class="nitem" id="nav-wzory">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Wzory
+  </button>
+  <button class="nitem" id="nav-odznaki">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+    Odznaki
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-bg" id="levelModal">
+  <div class="modal">
+    <div class="big-ico">🎉</div>
+    <h2 id="modalTitle">Nowy poziom!</h2>
+    <p id="modalBody">Świetna robota!</p>
+    <button class="btn btn-p" id="modalClose">Super! →</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════ DATA — WEEKS ═══════════ */
+const WEEKS = [
+  {n:1,label:'Diagnoza + liczby i procenty',dates:'2–8 kwietnia',col:'var(--acc)',colL:'var(--acc-l)',
+   focus:'Sprawdzić gdzie jesteś i uszczelnić podstawy. Błędy tutaj kosztują punkty na każdym zadaniu.',
+   tasks:[
+    {txt:'Rozwiąż egzamin 2023/2024 w całości — na czas (100 min), bez przerw',tags:['tp','tw'],xp:30},
+    {txt:'Oceń wyniki: ✓ umiałam / △ pomyłka / ✗ nie wiedziałam. Zrób listę słabości',tags:['tt'],xp:15},
+    {txt:'Powtórka: procenty — % z liczby, podwyżka, rabat, podatek. 10 zadań z arkuszy',tags:['tz','tw'],xp:20},
+    {txt:'Powtórka: działania na ułamkach, kolejność działań, NWW i NWD',tags:['tz'],xp:15},
+    {txt:'Przejrzyj wzory — zapisz na jednej kartce (formuła → przykład)',tags:['tt'],xp:10},
+  ]},
+  {n:2,label:'Algebra — równania i wyrażenia',dates:'9–15 kwietnia',col:'var(--acc2)',colL:'var(--acc2-l)',
+   focus:'Zadania otwarte z algebry dają 2–3 pkt każde. Tu są największe rezerwy!',
+   tasks:[
+    {txt:'Równania liniowe — min. 15 zadań z różnych arkuszy. Sprawdź każde przez podstawienie',tags:['tz','tw'],xp:20},
+    {txt:'Układy równań (podstawianie i przeciwne współczynniki) — 10 zadań',tags:['tz','tw'],xp:20},
+    {txt:'Wyrażenia algebraiczne: redukcja, mnożenie wielomianów, wzory skróconego mnożenia',tags:['tt','tz'],xp:15},
+    {txt:'Nierówności liniowe — przy mnożeniu przez ujemną zmienia się zwrot!',tags:['tz'],xp:15},
+    {txt:'Mini-test: 5 zadań zamkniętych z algebry z arkuszy 2021–2024. Cel: <3 min/zadanie',tags:['tp'],xp:10},
+  ]},
+  {n:3,label:'Geometria płaska',dates:'16–22 kwietnia',col:'var(--blue)',colL:'var(--blue-l)',
+   focus:'Do każdego zadania geometrycznego rób rysunek. Zmniejsza błędy o połowę.',
+   tasks:[
+    {txt:'Pola i obwody: trójkąt, trapez, równoległobok, romb, koło — wzory + 10 zadań',tags:['tz','tw'],xp:20},
+    {txt:'Twierdzenie Pitagorasa — min. 12 zadań, w tym tekstowe (drabina, cień, trasa)',tags:['tz','tw'],xp:20},
+    {txt:'Kąty: suma kątów w trójkącie i czworokącie, kąty przy równoległych prostych',tags:['tt','tz'],xp:15},
+    {txt:'Podobieństwo figur i skala — mapy, modele. Uwaga na jednostki!',tags:['tz'],xp:15},
+    {txt:'Wszystkie zadania geometryczne z arkusza 2022 — sprawdź z kluczem',tags:['ta'],xp:10},
+  ]},
+  {n:4,label:'Funkcje + bryły + proporcje',dates:'23–29 kwietnia',col:'var(--orange)',colL:'var(--orange-l)',
+   focus:'Zadania z brył i funkcji są na każdym egzaminie. Naucz się czytać wzór funkcji liniowej.',
+   tasks:[
+    {txt:'Funkcja liniowa f(x)=ax+b — wyznaczanie wzoru, rysowanie, miejsce zerowe. 10 zadań',tags:['tz','tw'],xp:20},
+    {txt:'Objętość i pole: graniastosłup, ostrosłup, walec. Zamiana jednostek (cm³→l)',tags:['tz','tw'],xp:15},
+    {txt:'Proporcjonalność prosta i odwrotna, prędkość–czas–droga — 10 zadań tekstowych',tags:['tz'],xp:15},
+    {txt:'Zadania otwarte (16–19) z arkusza 2023 — sprawdź z kluczem punkt po punkcie',tags:['ta'],xp:10},
+  ]},
+  {n:5,label:'Statystyka + próbne egzaminy',dates:'30 kwietnia – 6 maja',col:'var(--gold)',colL:'var(--gold-l)',
+   focus:'Dwa pełne egzaminy próbne w warunkach egzaminacyjnych. Mierz czas, analizuj błędy.',
+   tasks:[
+    {txt:'Statystyka: średnia arytmetyczna, mediana, moda, odczytywanie diagramów',tags:['tz'],xp:15},
+    {txt:'Prawdopodobieństwo — definicja klasyczna, drzewko możliwości',tags:['tz'],xp:10},
+    {txt:'PRÓBNY EGZAMIN #1 — arkusz 2021/2022. Pełny czas, czyste kartki, cisza',tags:['tp','tw'],xp:35},
+    {txt:'PRÓBNY EGZAMIN #2 — arkusz 2019/2020. Porównaj wynik z #1',tags:['tp','tw'],xp:35},
+    {txt:'Wróć do największych błędów z obu próbnych i przepracuj te zadania jeszcze raz',tags:['tw'],xp:15},
+  ]},
+  {n:6,label:'Ostatnia prosta — powtórka i spokój',dates:'7–11 maja',col:'var(--teal)',colL:'var(--teal-l)',
+   focus:'ZERO nowego materiału. Tylko utrwalanie i pewność siebie. 11 maja — odpoczywasz.',
+   tasks:[
+    {txt:'Zadania otwarte z 2023, 2024, 2025 — tylko zadania 16–21. Ćwicz prezentację',tags:['ta','tw'],xp:20},
+    {txt:'Przejrzyj wzory — upewnij się że rozumiesz każdy i wiesz kiedy stosować',tags:['tt'],xp:15},
+    {txt:'Przygotuj: czarny długopis (zapasowy!), linijka, ekierka, cyrkiel, kalkulator',tags:['tw'],xp:10},
+    {txt:'11 maja (dzień przed): ODPOCZYWASZ. Spacer, sen, lekkie przejrzenie wzorów',tags:['tw'],xp:5},
+  ]},
+];
+
+/* ═══════════ DATA — SKILL TREE ═══════════ */
+const TREE = [
+  {level:1,label:'Fundament',nodes:[
+    {id:'dzialania',name:'Kolejność działań',ico:'🔢',sub:'Liczby i podstawy',requires:[],xpVal:8},
+    {id:'ulamki',name:'Ułamki',ico:'½',sub:'Zwykłe i dziesiętne',requires:[],xpVal:8},
+    {id:'ujemne',name:'Liczby ujemne',ico:'−',sub:'Oś liczbowa, |x|',requires:[],xpVal:8},
+    {id:'nwd',name:'NWD i NWW',ico:'⚙️',sub:'Dzielniki i wielokrotności',requires:[],xpVal:8},
+  ]},
+  {level:2,label:'Podstawy',nodes:[
+    {id:'procenty',name:'Procenty',ico:'💯',sub:'Pewnik CKE',requires:['ulamki','dzialania'],xpVal:12},
+    {id:'potegi',name:'Potęgi i pierwiastki',ico:'√',sub:'Prawa potęgowania',requires:['dzialania','ulamki'],xpVal:12},
+    {id:'rownania1',name:'Równania liniowe',ico:'🔡',sub:'Co roku na egzaminie',requires:['dzialania','ujemne'],xpVal:12},
+    {id:'figury2d',name:'Figury płaskie',ico:'📐',sub:'Pola i obwody',requires:['dzialania','ulamki'],xpVal:12},
+    {id:'katy',name:'Kąty',ico:'📏',sub:'Trójkąty, czworokąty',requires:['dzialania'],xpVal:10},
+  ]},
+  {level:3,label:'Rozszerzenie',nodes:[
+    {id:'pitagoras',name:'Twierdzenie Pitagorasa',ico:'⭐',sub:'Absolutny pewnik CKE',requires:['figury2d','katy','potegi'],xpVal:18},
+    {id:'wyrAlg',name:'Wyrażenia algebraiczne',ico:'∑',sub:'Wzory skróconego mnożenia',requires:['dzialania','ujemne','potegi'],xpVal:15},
+    {id:'dane',name:'Dane i statystyka',ico:'📊',sub:'Wykresy, mediana, średnia',requires:['ulamki','dzialania'],xpVal:12},
+    {id:'pdt',name:'Prędkość·droga·czas',ico:'🚗',sub:'Zadania praktyczne',requires:['rownania1','jednostki'],xpVal:15},
+    {id:'jednostki',name:'Zamiana jednostek',ico:'📏',sub:'Ukryta w zadaniach!',requires:['dzialania','ulamki'],xpVal:10},
+  ]},
+  {level:4,label:'Zaawansowane',nodes:[
+    {id:'trojkaty_spec',name:'Trójkąty 30-60-90',ico:'🔺',sub:'Rośnie na egzaminach',requires:['pitagoras','katy','potegi'],xpVal:20},
+    {id:'bryly',name:'Bryły',ico:'🧊',sub:'Objętość i pole',requires:['figury2d','jednostki'],xpVal:18},
+    {id:'funkcje',name:'Funkcje i wykresy',ico:'📈',sub:'Algebra zaawansowana',requires:['rownania1','wyrAlg','ujemne'],xpVal:18},
+    {id:'prawdop',name:'Prawdopodobieństwo',ico:'🎲',sub:'Kombinatoryka',requires:['ulamki','dane'],xpVal:15},
+  ]},
+  {level:5,label:'Zadania otwarte CKE',nodes:[
+    {id:'geom_alg',name:'Geometria + Algebra',ico:'🔀',sub:'Zadania otwarte 2-3 pkt',requires:['pitagoras','rownania1','wyrAlg','figury2d'],xpVal:25},
+    {id:'bryly_pitagoras',name:'Bryły + Pitagoras',ico:'🔀',sub:'Zadania otwarte CKE',requires:['bryly','pitagoras','trojkaty_spec'],xpVal:25},
+    {id:'procenty_alg',name:'Procenty + Równania',ico:'🔀',sub:'Zadania tekstowe złożone',requires:['procenty','rownania1'],xpVal:25},
+    {id:'dane_proc',name:'Dane + Procenty',ico:'🔀',sub:'Wykresy + obliczenia',requires:['dane','procenty','prawdop'],xpVal:25},
+  ]},
+];
+const NODES={};
+TREE.forEach(l=>l.nodes.forEach(n=>NODES[n.id]=n));
+
+/* ═══════════ DATA — QUESTIONS ═══════════ */
+const Q=[
+  {id:1,t:'dzialania',d:'easy',y:2023,q:'Oblicz: −3 + (−5) · (−2)',o:['7','−13','16','−16'],a:0,e:'Kolejność: najpierw mnożenie (−5)·(−2)=10, potem −3+10=7.'},
+  {id:2,t:'dzialania',d:'medium',y:2024,q:'Wynik działania: (−3)² − 2³ + |−5|',o:['6','8','14','−6'],a:0,e:'(−3)²=9, 2³=8, |−5|=5. Wynik: 9−8+5=6.'},
+  {id:3,t:'dzialania',d:'easy',y:2022,q:'NWW(12, 18) wynosi:',o:['6','36','72','24'],a:1,e:'12=2²·3, 18=2·3². NWW=2²·3²=36.'},
+  {id:4,t:'dzialania',d:'medium',y:2023,q:'Na które liczby całkowite x spełnia: −2 < x ≤ 3?',o:['{−1,0,1,2,3}','{−2,−1,0,1,2,3}','{−1,0,1,2}','{0,1,2,3}'],a:0,e:'Otwarte na −2 (nie zawiera), zamknięte na 3 (zawiera): {−1,0,1,2,3}.'},
+  {id:10,t:'ulamki',d:'easy',y:2024,q:'Która liczba jest największa?',o:['⅔','0,7','71%','0,68'],a:2,e:'⅔≈0,667; 0,7=70%; 71%=0,71; 0,68. Zatem 71% jest największe.'},
+  {id:11,t:'ulamki',d:'medium',y:2023,q:'Ile wynosi ¾ z 240?',o:['60','80','160','180'],a:3,e:'¾×240=3×60=180.'},
+  {id:12,t:'ulamki',d:'medium',y:2022,q:'Oblicz: ⅔ + ¾',o:['5/6','17/12','7/12','1 5/12'],a:3,e:'Wspólny mianownik 12: 8/12+9/12=17/12=1 5/12.'},
+  {id:13,t:'ulamki',d:'hard',y:2025,q:'Jan ma ⅗ z 240 zł, Ania ¾ z 160 zł. Kto ma więcej i o ile?',o:['Jan o 24 zł','Ania o 24 zł','Jan o 12 zł','Oboje tyle samo'],a:0,e:'Jan: ⅗×240=144 zł. Ania: ¾×160=120 zł. Jan ma więcej o 24 zł.'},
+  {id:20,t:'ujemne',d:'easy',y:2023,q:'Wynik (−2)³ + 4² wynosi:',o:['8','−8','24','0'],a:0,e:'(−2)³=−8, 4²=16. Suma: −8+16=8.'},
+  {id:21,t:'ujemne',d:'medium',y:2024,q:'Wartość wyrażenia −3·(−4) − (−2)²',o:['8','16','−4','12'],a:0,e:'−3·(−4)=12. (−2)²=4. 12−4=8.'},
+  {id:22,t:'ujemne',d:'easy',y:2022,q:'Która liczba leży między −½ a ⅓?',o:['−0,6','0','0,4','−1'],a:1,e:'−0,5 < 0 < 0,333. Liczba 0 leży pomiędzy.'},
+  {id:30,t:'nwd',d:'easy',y:2022,q:'NWD(24, 36) wynosi:',o:['4','6','12','18'],a:2,e:'24=2³·3, 36=2²·3². NWD=2²·3=12.'},
+  {id:31,t:'nwd',d:'medium',y:2023,q:'Chcę podzielić 48 jabłek i 36 gruszek na równe zestawy. Max liczba zestawów:',o:['6','12','8','4'],a:1,e:'NWD(48,36)=12. Można zrobić 12 zestawów po 4 jabłka i 3 gruszki.'},
+  {id:40,t:'procenty',d:'easy',y:2024,q:'Sklep obniżył cenę 150 zł o 20%. Nowa cena:',o:['130 zł','120 zł','125 zł','100 zł'],a:1,e:'20%×150=30 zł rabatu. 150−30=120 zł.'},
+  {id:41,t:'procenty',d:'medium',y:2023,q:'Cena wzrosła z 80 do 100 zł. O ile procent wzrosła?',o:['20%','25%','80%','120%'],a:1,e:'Wzrost=20. Procent=(20÷80)×100=25%.'},
+  {id:42,t:'procenty',d:'medium',y:2022,q:'W klasie 30 uczniów — 40% to dziewczęta. Ile jest chłopców?',o:['12','18','20','16'],a:1,e:'Dziewcz.=12. Chłopcy=30−12=18.'},
+  {id:43,t:'procenty',d:'hard',y:2024,q:'Po dwóch podwyżkach po 10% cena wynosi 121 zł. Cena przed:',o:['99 zł','100 zł','108 zł','110 zł'],a:1,e:'x·1,1·1,1=121. x·1,21=121. x=100 zł. Uwaga: nie 120%!'},
+  {id:44,t:'procenty',d:'easy',y:2021,q:'W teście 50 zadań. Uczeń rozwiązał 35. Jaki procent?',o:['35%','60%','70%','65%'],a:2,e:'35÷50×100=70%.'},
+  {id:45,t:'procenty',d:'medium',y:2024,q:'Jan zaoszczędził 360 zł, co stanowi 30% zarobków. Ile zarabia?',o:['1080 zł','1200 zł','900 zł','1100 zł'],a:1,e:'30%×x=360. x=360÷0,3=1200 zł.'},
+  {id:46,t:'procenty',d:'hard',y:2025,q:'Produkt 200 zł → rabat 15% → dolicz 8% VAT. Cena końcowa:',o:['183,60 zł','178 zł','185 zł','170 zł'],a:0,e:'Po rabacie: 200×0,85=170. Po VAT: 170×1,08=183,60 zł.'},
+  {id:47,t:'procenty',d:'hard',y:2023,q:'Rower kosztuje 800 zł po 40% rabacie. Cena przed:',o:['1120 zł','1200 zł','1333 zł','1400 zł'],a:2,e:'60%×x=800. x=800÷0,6≈1333 zł.'},
+  {id:50,t:'potegi',d:'easy',y:2023,q:'Ile wynosi 2⁵?',o:['10','16','32','64'],a:2,e:'2⁵=32.'},
+  {id:51,t:'potegi',d:'easy',y:2022,q:'√169 =',o:['12','13','14','11'],a:1,e:'13²=169.'},
+  {id:52,t:'potegi',d:'medium',y:2024,q:'Które równanie jest prawdziwe?',o:['2³·2⁴=2⁷','2³·2⁴=4⁷','2³+2⁴=2⁷','(2³)⁴=2⁷'],a:0,e:'Mnożenie potęg: aⁿ·aᵐ=aⁿ⁺ᵐ. 2³·2⁴=2⁷.'},
+  {id:53,t:'potegi',d:'medium',y:2023,q:'3⁻² =',o:['−9','9','1/9','−1/9'],a:2,e:'a⁻ⁿ=1/aⁿ. 3⁻²=1/9.'},
+  {id:54,t:'potegi',d:'hard',y:2024,q:'Uprość: (2a²)³',o:['6a⁵','6a⁶','8a⁵','8a⁶'],a:3,e:'2³·(a²)³=8a⁶.'},
+  {id:55,t:'potegi',d:'medium',y:2025,q:'√75 uproszczone to:',o:['5√3','3√5','5√5','25√3'],a:0,e:'√75=√(25·3)=5√3.'},
+  {id:56,t:'potegi',d:'hard',y:2023,q:'(√5)⁴ =',o:['5','10','25','√20'],a:2,e:'(5^½)⁴=5²=25.'},
+  {id:60,t:'rownania1',d:'easy',y:2024,q:'Rozwiąż: 3x − 7 = 14',o:['x=7','x=21','x=3','x=−7'],a:0,e:'3x=21. x=7.'},
+  {id:61,t:'rownania1',d:'medium',y:2022,q:'Rozwiąż: 2(x+3) = 4(x−1)',o:['x=5','x=−5','x=1','x=7'],a:0,e:'2x+6=4x−4. 10=2x. x=5.'},
+  {id:62,t:'rownania1',d:'medium',y:2023,q:'Rozwiąż nierówność: 2x − 4 > 6',o:['x>5','x>1','x<5','x>−1'],a:0,e:'2x>10. x>5.'},
+  {id:63,t:'rownania1',d:'hard',y:2025,q:'Autokar (80 km/h) i pociąg (120 km/h) wyruszają jednocześnie. Po ilu h pociąg jest o 60 km dalej?',o:['1,5 h','2 h','1 h','3 h'],a:0,e:'Różnica prędkości=40 km/h. t=60÷40=1,5 h.'},
+  {id:70,t:'figury2d',d:'easy',y:2024,q:'Pole kwadratu=100 cm². Obwód wynosi:',o:['10 cm','40 cm','25 cm','20 cm'],a:1,e:'Bok=10. Ob=4×10=40 cm.'},
+  {id:71,t:'figury2d',d:'medium',y:2022,q:'Pole trapezu: podstawy 8 i 12 cm, wysokość 5 cm:',o:['50 cm²','100 cm²','60 cm²','40 cm²'],a:0,e:'P=(8+12)/2·5=50 cm².'},
+  {id:72,t:'figury2d',d:'medium',y:2023,q:'Pole koła r=7 cm (π≈3,14):',o:['21,98 cm²','43,96 cm²','153,86 cm²','44 cm²'],a:2,e:'P=π·r²=3,14·49≈153,86 cm².'},
+  {id:73,t:'figury2d',d:'medium',y:2022,q:'Kąty czworokąta: 80°, 100°, 95°. Czwarty kąt:',o:['75°','85°','95°','80°'],a:1,e:'360−80−100−95=85°.'},
+  {id:80,t:'katy',d:'easy',y:2022,q:'Kąty trójkąta równobocznego mają:',o:['45°','60°','90°','30°'],a:1,e:'180°÷3=60°.'},
+  {id:81,t:'katy',d:'medium',y:2023,q:'Kąt przyległy do kąta 70° ma miarę:',o:['70°','20°','110°','290°'],a:2,e:'Kąty przyległe sumują się do 180°. 180−70=110°.'},
+  {id:82,t:'katy',d:'medium',y:2024,q:'Dwa kąty wierzchołkowe wynoszą łącznie 140°. Ile wynosi każdy?',o:['70°','40°','140°','35°'],a:0,e:'Kąty wierzchołkowe są równe. Każdy=140÷2=70°.'},
+  {id:90,t:'pitagoras',d:'easy',y:2023,q:'Ramiona trójkąta prostokątnego: 3 i 4 cm. Przeciwprostokątna:',o:['5 cm','6 cm','7 cm','√7 cm'],a:0,e:'c²=9+16=25. c=5 cm.'},
+  {id:91,t:'pitagoras',d:'medium',y:2024,q:'Przekątna prostokąta 6×8 cm:',o:['10 cm','12 cm','14 cm','√50 cm'],a:0,e:'d²=36+64=100. d=10 cm.'},
+  {id:92,t:'pitagoras',d:'hard',y:2024,q:'Trójkąt równoramienny: boki 25, 25, 14 cm. Pole:',o:['175 cm²','168 cm²','150 cm²','200 cm²'],a:1,e:'h²=25²−7²=576. h=24. P=½·14·24=168 cm².'},
+  {id:93,t:'pitagoras',d:'hard',y:2023,q:'Kwadrat ABCD, bok=12 cm. Na AB: punkt P, AP=5. Długość DP:',o:['13 cm','√144 cm','√119 cm','11 cm'],a:0,e:'DA=12, AP=5. DP²=144+25=169. DP=13 cm.'},
+  {id:100,t:'wyrAlg',d:'easy',y:2023,q:'Uprość: 4a − 2b + 3a + b',o:['7a − b','7a + b','a − b','7a − 3b'],a:0,e:'(4a+3a)+(−2b+b)=7a−b.'},
+  {id:101,t:'wyrAlg',d:'medium',y:2024,q:'(x+3)² = ?',o:['x²+9','x²+3x+9','x²+6x+9','x²+6x+3'],a:2,e:'(a+b)²=a²+2ab+b². x²+6x+9.'},
+  {id:102,t:'wyrAlg',d:'medium',y:2022,q:'Wartość 3a²−2a dla a=−2:',o:['8','16','−8','−16'],a:1,e:'3·4−2·(−2)=12+4=16.'},
+  {id:103,t:'wyrAlg',d:'hard',y:2025,q:'Uprość: (x+4)(x−4)',o:['x²+16','x²−16','x²+8x−16','(x−4)²'],a:1,e:'(a+b)(a−b)=a²−b². (x+4)(x−4)=x²−16.'},
+  {id:110,t:'dane',d:'easy',y:2024,q:'Czasy nauki Pn-Sb: 30,45,60,30,45,60 min. Mediana:',o:['30 min','45 min','52,5 min','60 min'],a:1,e:'Posortowane: 30,30,45,45,60,60. Mediana=(45+45)/2=45 min.'},
+  {id:111,t:'dane',d:'easy',y:2023,q:'Diagram kołowy: rolnictwo=30%. Odpowiada kątowi:',o:['30°','90°','108°','120°'],a:2,e:'30%×360°=108°.'},
+  {id:112,t:'dane',d:'medium',y:2022,q:'Oceny: 2,3,4,4,5. Średnia arytmetyczna:',o:['3,2','3,6','3,8','4'],a:1,e:'18÷5=3,6.'},
+  {id:113,t:'dane',d:'hard',y:2024,q:'Śr. arytmetyczna 4 liczb wynosi 7. Po dodaniu piątej liczby 12, nowa średnia:',o:['7,5','8','7,8','8,5'],a:1,e:'Suma 4 liczb=28. Po dodaniu 12: 40÷5=8.'},
+  {id:120,t:'pdt',d:'easy',y:2022,q:'Auto przebyło 180 km w 3 h. Prędkość:',o:['540 km/h','60 km/h','45 km/h','90 km/h'],a:1,e:'v=d÷t=180÷3=60 km/h.'},
+  {id:121,t:'pdt',d:'medium',y:2024,q:'Pociąg 90 km/h. Czas przejazdu 225 km:',o:['2 h','2 h 30 min','2 h 15 min','3 h'],a:1,e:'t=225÷90=2,5 h=2 h 30 min.'},
+  {id:122,t:'pdt',d:'medium',y:2023,q:'Pieszy wychodzi o 8:00, prędkość 5 km/h. O której będzie 20 km dalej?',o:['12:00','13:00','11:00','14:00'],a:0,e:'t=20÷5=4 h. 8:00+4 h=12:00.'},
+  {id:123,t:'pdt',d:'hard',y:2024,q:'Biegacz: 400 m bieżnia, 1 okrążenie=80 s. Czas 3 km (w minutach):',o:['10 min','8 min 20 s','12 min','6 min 40 s'],a:0,e:'3000÷400=7,5 okrążeń. 7,5×80=600 s=10 min.'},
+  {id:130,t:'jednostki',d:'easy',y:2023,q:'2,5 km = __ m',o:['250 m','2500 m','25 000 m','0,25 m'],a:1,e:'1 km=1000 m. 2500 m.'},
+  {id:131,t:'jednostki',d:'easy',y:2022,q:'3 godz. 45 min = __ minut',o:['345 min','225 min','215 min','245 min'],a:1,e:'3×60+45=225 min.'},
+  {id:132,t:'jednostki',d:'medium',y:2024,q:'0,5 ha = __ m²',o:['500 m²','5000 m²','50 m²','500 000 m²'],a:1,e:'1 ha=10 000 m². 0,5×10000=5000 m².'},
+  {id:133,t:'jednostki',d:'hard',y:2024,q:'72 km/h = __ m/s',o:['20 m/s','720 m/s','1,2 m/s','7,2 m/s'],a:0,e:'72×1000÷3600=20 m/s. Skrót: podziel km/h przez 3,6.'},
+  {id:134,t:'jednostki',d:'medium',y:2025,q:'Prostokąt: 3 dm × 40 cm. Pole w cm²:',o:['120 cm²','1200 cm²','12 cm²','12 000 cm²'],a:1,e:'3 dm=30 cm. P=30×40=1200 cm². Zamieniaj przed liczeniem!'},
+  {id:140,t:'trojkaty_spec',d:'medium',y:2025,q:'Trójkąt 30-60-90. Bok naprzeciw 30°=5 cm. Przeciwprostokątna:',o:['10 cm','5√2 cm','5√3 cm','7,5 cm'],a:0,e:'Najkrótszy × 2 = przeciwprost. 5×2=10 cm.'},
+  {id:141,t:'trojkaty_spec',d:'medium',y:2024,q:'Kwadrat o boku 6 cm. Długość przekątnej:',o:['6√2 cm','12 cm','6√3 cm','36 cm'],a:0,e:'Trójkąt 45-45-90. Przekątna=bok×√2=6√2≈8,49 cm.'},
+  {id:142,t:'trojkaty_spec',d:'hard',y:2025,q:'Trójkąt 30-60-90, bok naprzeciw 60°=6 cm. Pole:',o:['6√3 cm²','12 cm²','18 cm²','6 cm²'],a:0,e:'Bok naprzeciw 60°=x√3=6, x=2√3. Przeciwprost=4√3. P=½·2√3·6=6√3 cm².'},
+  {id:150,t:'bryly',d:'easy',y:2023,q:'Sześcian o krawędzi 4 cm. Objętość:',o:['64 cm³','48 cm³','96 cm³','16 cm³'],a:0,e:'V=4³=64 cm³.'},
+  {id:151,t:'bryly',d:'medium',y:2024,q:'Prostopadłościan 3×4×5 cm. Pole powierzchni całkowitej:',o:['60 cm²','94 cm²','47 cm²','80 cm²'],a:1,e:'P=2(12+20+15)=94 cm².'},
+  {id:152,t:'bryly',d:'medium',y:2023,q:'Walec r=3 cm, h=10 cm. Objętość (π≈3,14):',o:['282,6 cm³','188,4 cm³','94,2 cm³','300 cm³'],a:0,e:'V=3,14·9·10=282,6 cm³.'},
+  {id:153,t:'bryly',d:'hard',y:2024,q:'Sześcienny pojemnik o krawędzi 3 dm. Nalano 18 l. Ułamek pojemności:',o:['⅓','⅔','½','¾'],a:1,e:'V=27 dm³=27 l. 18÷27=⅔.'},
+  {id:154,t:'bryly',d:'medium',y:2022,q:'Sześcian o krawędzi 5 cm. Pole powierzchni całkowitej:',o:['25 cm²','125 cm²','150 cm²','75 cm²'],a:2,e:'P=6·25=150 cm².'},
+  {id:160,t:'funkcje',d:'medium',y:2025,q:'Funkcja f(x)=2x+1. Dla jakiego x wartość wynosi 11?',o:['x=5','x=6','x=4','x=23'],a:0,e:'2x+1=11. x=5.'},
+  {id:161,t:'funkcje',d:'medium',y:2024,q:'Wykres funkcji f(x)=−x+4 przecina oś X w punkcie:',o:['(4,0)','(0,4)','(−4,0)','(0,−4)'],a:0,e:'Oś X: y=0. −x+4=0. x=4. Punkt (4,0).'},
+  {id:162,t:'funkcje',d:'hard',y:2025,q:'Funkcja liniowa przechodzi przez (0,3) i (2,7). Wzór funkcji:',o:['f(x)=2x+3','f(x)=3x+2','f(x)=2x−3','f(x)=4x+3'],a:0,e:'a=(7−3)/(2−0)=2. b=3. f(x)=2x+3.'},
+  {id:170,t:'prawdop',d:'medium',y:2024,q:'Rzucamy kostką. Prawdopodobieństwo wyniku parzystego:',o:['1/6','1/2','1/3','2/3'],a:1,e:'Parzyste: {2,4,6}. P=3/6=1/2.'},
+  {id:171,t:'prawdop',d:'hard',y:2023,q:'Talia 52 kart. Prawdopodob. wylosowania asa lub króla:',o:['1/13','2/13','4/52','1/4'],a:1,e:'4 asy + 4 króle = 8. P=8/52=2/13.'},
+  {id:172,t:'prawdop',d:'medium',y:2025,q:'Woreczek: 3 czerwone i 5 niebieskich kul. Prawdop. niebieskiej:',o:['3/8','5/8','5/3','1/2'],a:1,e:'P=5/8.'},
+  {id:180,t:'geom_alg',d:'hard',y:2024,q:'Jeden bok prostokąta jest o 5 dłuższy od drugiego. Obwód=46 cm. Pole:',o:['120 cm²','128 cm²','126 cm²','144 cm²'],a:2,e:'2(x+x+5)=46 → x=9. Boki 9 i 14. P=126 cm².'},
+  {id:181,t:'geom_alg',d:'hard',y:2025,q:'Kwadrat i prostokąt mają równe pola. Bok kwadratu=6, jeden bok prostokąta=4. Drugi bok:',o:['6 cm','8 cm','9 cm','12 cm'],a:2,e:'Pole kwadratu=36. 4×x=36. x=9 cm.'},
+  {id:190,t:'bryly_pitagoras',d:'hard',y:2024,q:'Ostrosłup czworokątny prawidłowy: podstawa 6×6, h=4 cm. Objętość:',o:['48 cm³','72 cm³','144 cm³','36 cm³'],a:0,e:'V=⅓·36·4=48 cm³.'},
+  {id:191,t:'bryly_pitagoras',d:'hard',y:2025,q:'Graniastosłup o podstawie trójkąta prostokątnego 3-4-5 i wysokości 8 cm. Objętość:',o:['48 cm³','60 cm³','96 cm³','120 cm³'],a:0,e:'Podstawa=½·3·4=6 cm². V=6×8=48 cm³.'},
+  {id:200,t:'procenty_alg',d:'hard',y:2023,q:'Butelka 0,5 l=2 zł. Butelka 1,5 l=5 zł. Która tańsza za litr?',o:['0,5 l','1,5 l','Obie tak samo','Nie można'],a:1,e:'0,5 l→4 zł/l. 1,5 l→5÷1,5≈3,33 zł/l. Tańsza: 1,5 l.'},
+  {id:201,t:'procenty_alg',d:'hard',y:2024,q:'Cena biletu wzrosła o 20%, potem o 25%. Łączny wzrost:',o:['45%','50%','48%','55%'],a:1,e:'1,2×1,25=1,5 → wzrost o 50%. Nie 20+25=45%!'},
+  {id:210,t:'dane_proc',d:'hard',y:2024,q:'Temperatura przez 7 dni: 12,15,10,18,14,11,16°C. Moda (dominanta):',o:['12°C','14°C','Brak dominanty','15°C'],a:2,e:'Każda wartość pojawia się tylko raz — brak dominanty.'},
+  {id:211,t:'dane_proc',d:'hard',y:2023,q:'Jan: 40 szt., Ania: 60 szt., Piotr: 50 szt. Jaki % sprzedaży to Ani?',o:['40%','50%','60%','33%'],a:0,e:'Suma=150. Ania: 60/150×100%=40%.'},
+];
+
+/* ═══════════ DATA — BADGES ═══════════ */
+const BADGE_DEFS=[
+  {id:'first_blood',name:'Pierwsze zadanie!',ico:'🌱',desc:'Rozwiąż pierwsze zadanie',check:s=>s.totalAnswered>=1},
+  {id:'streak3',name:'3-dniowy streak',ico:'🔥',desc:'Ucz się 3 dni z rzędu',check:s=>s.streak>=3},
+  {id:'streak7',name:'Tygodniowy streak',ico:'💥',desc:'7 dni z rzędu!',check:s=>s.streak>=7},
+  {id:'procenty10',name:'Mistrzyni %',ico:'💯',desc:'10 poprawnych z procentów',check:s=>(s.topicCorrect['procenty']||0)>=10},
+  {id:'pitagoras5',name:'Pitagoras!',ico:'📐',desc:'5 poprawnych z Pitagorasa',check:s=>(s.topicCorrect['pitagoras']||0)>=5},
+  {id:'level2',name:'Poziom 2',ico:'⭐',desc:'Osiągnij poziom 2',check:s=>s.level>=2},
+  {id:'level3',name:'Poziom 3',ico:'🌟',desc:'Osiągnij poziom 3',check:s=>s.level>=3},
+  {id:'level4',name:'Poziom 4',ico:'💫',desc:'Osiągnij poziom 4',check:s=>s.level>=4},
+  {id:'perfect_quiz',name:'Idealna setka',ico:'🏆',desc:'20/20 na próbnym egzaminie',check:s=>s.perfectQuiz},
+  {id:'q50',name:'50 zadań',ico:'📚',desc:'Odpowiedz na 50 zadań',check:s=>s.totalAnswered>=50},
+  {id:'accuracy80',name:'Precyzja 80%',ico:'🎯',desc:'Skuteczność ≥80% (min 20 zad)',check:s=>s.totalAnswered>=20&&Math.round(s.totalCorrect/s.totalAnswered*100)>=80},
+  {id:'plan_half',name:'Pół planu gotowe',ico:'📅',desc:'Ukończ 21 zadań z planu',check:s=>s.planDone>=21},
+];
+
+/* ═══════════ DATA — TIPS ═══════════ */
+const TIPS=[
+  {sec:'💯 Procenty — pewniaki',items:[
+    {h:'p% z liczby',c:'wynik = (p÷100) × liczba',e:'20% z 150 = 0,2×150 = 30'},
+    {h:'Zmiana procentowa',c:'% = (nowa − stara) / stara × 100%',e:'Ze 80 do 100: 20/80×100=25%'},
+    {h:'Podwyżka / rabat',c:'nowa = stara × (1 ± p/100)',e:'Rabat 15% z 200: 200×0,85=170 zł'},
+    {h:'Dwie zmiany z rzędu ⚠️',c:'x × 1,1 × 1,1 = x × 1,21 (NIE 1,20!)',e:'Dwie podwyżki po 10%: 100→121, nie 120!'},
+  ]},
+  {sec:'🔡 Algebra — wzory skróconego mnożenia',items:[
+    {h:'Kwadraty sumy i różnicy',c:'(a+b)² = a²+2ab+b²\n(a−b)² = a²−2ab+b²',e:'(x+3)²=x²+6x+9'},
+    {h:'Różnica kwadratów',c:'(a+b)(a−b) = a²−b²',e:'(x+5)(x−5)=x²−25'},
+    {h:'Potęgi — 4 prawa',c:'aⁿ·aᵐ = aⁿ⁺ᵐ\naⁿ÷aᵐ = aⁿ⁻ᵐ\n(aⁿ)ᵐ = aⁿ·ᵐ\na⁰=1, a⁻ⁿ=1/aⁿ',e:'2³·2⁴=2⁷; (2³)²=2⁶=64'},
+  ]},
+  {sec:'📐 Geometria płaska',items:[
+    {h:'Trójkąt',c:'P = ½·a·h,  Ob = a+b+c',e:'Podstawa 6, h=4: P=12 cm²'},
+    {h:'Trapez',c:'P = (a+b)/2 · h',e:'Podstawy 6 i 10, h=5: P=40 cm²'},
+    {h:'Koło',c:'P = π·r²,  L = 2π·r',e:'r=7: P≈153,86 cm²'},
+    {h:'⭐ Twierdzenie Pitagorasa',c:'a²+b²=c² (c=przeciwprostokątna)',e:'3,4,5 → 9+16=25 ✓'},
+    {h:'Trójkąt 30-60-90',c:'boki: x : x√3 : 2x',e:'Naprzeciw 30°=5 → przeciwprost.=10'},
+    {h:'Trójkąt 45-45-90',c:'boki: x : x : x√2',e:'Bok=4 → przekątna=4√2≈5,66'},
+  ]},
+  {sec:'🧊 Bryły',items:[
+    {h:'Sześcian',c:'V = a³,  P = 6a²',e:'a=4: V=64, P=96 cm²'},
+    {h:'Prostopadłościan',c:'V = a·b·c,  P = 2(ab+bc+ac)',e:'3×4×5: V=60, P=94 cm²'},
+    {h:'Walec',c:'V = π·r²·h',e:'r=3, h=10: V≈282,6 cm³'},
+    {h:'Ostrosłup',c:'V = ⅓ · P_podstawy · h',e:'6×6, h=4: V=48 cm³'},
+  ]},
+  {sec:'🚗 Prędkość · droga · czas',items:[
+    {h:'Wzór główny',c:'d = v·t,  v = d÷t,  t = d÷v',e:'v=60, t=2,5h → d=150 km'},
+    {h:'km/h → m/s',c:'v [m/s] = v [km/h] ÷ 3,6',e:'72 km/h = 20 m/s'},
+  ]},
+  {sec:'📏 Zamiana jednostek',items:[
+    {h:'Długość',c:'1 km=1000 m=100 000 cm\n1 m=10 dm=100 cm=1000 mm',e:'2,5 km = 2500 m'},
+    {h:'Pole',c:'1 ha=10 000 m²\n1 m²=100 dm²=10 000 cm²',e:'0,5 ha=5000 m²'},
+    {h:'Objętość',c:'1 dm³=1 l=1000 cm³\n1 m³=1000 dm³',e:'2,4 dm³=2400 cm³'},
+    {h:'Czas',c:'1 h=60 min=3600 s',e:'3 h 45 min=225 min'},
+  ]},
+];
+
+/* ═══════════ STATE ═══════════ */
+const XP_PER_LEVEL=[0,100,250,450,700,1000,1400,1900,2500];
+let S={
+  xp:0,level:1,streak:0,lastDate:null,
+  ans:{},topicCorrect:{},topicDone:{},
+  totalAnswered:0,totalCorrect:0,
+  earnedBadges:[],perfectQuiz:false,
+  planTasks:{}, // weekNum_taskIdx → bool
+  planDone:0,planXP:0,
+};
+function loadS(){try{const r=localStorage.getItem('matmaE8v1');if(r)S={...S,...JSON.parse(r)};}catch(e){}}
+function saveS(){try{localStorage.setItem('matmaE8v1',JSON.stringify(S));}catch(e){}}
+function checkStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(S.lastDate===today)return;
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  S.streak=S.lastDate===yesterday?S.streak+1:1;
+  S.lastDate=today;saveS();
+}
+
+/* ═══════════ XP ═══════════ */
+function addXP(amount,el){
+  S.xp+=amount;
+  const newLevel=XP_PER_LEVEL.findIndex((v,i)=>S.xp<(XP_PER_LEVEL[i+1]||99999));
+  if(newLevel>S.level){S.level=newLevel;setTimeout(()=>showLevelModal(newLevel),500);}
+  saveS();updateXPBar();
+  if(el){
+    const pop=document.createElement('div');pop.className='xp-pop';pop.textContent='+'+amount+' XP';
+    const rect=el.getBoundingClientRect();pop.style.left=(rect.left+rect.width/2-20)+'px';pop.style.top=(rect.top-10)+'px';
+    document.body.appendChild(pop);setTimeout(()=>pop.remove(),950);
+  }
+}
+function updateXPBar(){
+  const cur=XP_PER_LEVEL[S.level]||0;
+  const next=XP_PER_LEVEL[S.level+1]||S.xp+1;
+  const pct=Math.min(100,Math.round((S.xp-cur)/(next-cur)*100));
+  document.getElementById('xpBar').style.width=pct+'%';
+  document.getElementById('xpPts').textContent=S.xp+' / '+next;
+  document.getElementById('lvLabel').textContent='Poziom '+S.level;
+  document.getElementById('xpChip').textContent='⭐ '+S.xp+' XP';
+  document.getElementById('streakCount').textContent=S.streak;
+}
+
+/* ═══════════ COUNTDOWN ═══════════ */
+function updateCountdown(){
+  const exam=new Date('2026-05-12T09:00:00+02:00');
+  const now=new Date();
+  const diff=Math.ceil((exam-now)/86400000);
+  document.getElementById('cdDays').textContent=diff>0?diff:'🎓';
+  const msgs=['Zacznij od pierwszego zadania!','Każdy dzień się liczy!','Dasz radę 💜','Konsekwencja wygrywa!','Krok po kroku!'];
+  document.getElementById('cdMsg').textContent=diff>0?msgs[Math.floor(Math.random()*msgs.length)]:'Czas na egzamin!';
+}
+
+/* ═══════════ TOAST & CONFETTI ═══════════ */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas'),ctx=canvas.getContext('2d');
+  canvas.width=innerWidth;canvas.height=innerHeight;
+  const cols=['#7c3aed','#ec4899','#f59e0b','#10b981','#3b82f6','#f97316'];
+  const ps=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*-200,r:Math.random()*5+2,col:cols[Math.floor(Math.random()*cols.length)],vx:(Math.random()-.5)*3,vy:Math.random()*4+2,rot:Math.random()*360,rv:(Math.random()-.5)*5}));
+  let fr;
+  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);let a=false;ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;if(p.y<canvas.height+20)a=true;ctx.save();ctx.globalAlpha=Math.max(0,1-(p.y/canvas.height)*.5);ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.col;ctx.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8);ctx.restore()});if(a)fr=requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);}
+  if(fr)cancelAnimationFrame(fr);draw();setTimeout(()=>{cancelAnimationFrame(fr);ctx.clearRect(0,0,canvas.width,canvas.height)},3500);
+}
+
+/* ═══════════ PLAN / WEEKS ═══════════ */
+const TAG_MAP={ta:['ta','arkusz CKE'],tt:['tt','teoria'],tz:['tz','zadania'],tp:['tp','próbny'],tw:['tw','★ kluczowe']};
+function renderWeeks(){
+  const wc=document.getElementById('weekContainer');wc.innerHTML='';
+  let totalTasks=0,totalDone=0,totalXP=0;
+  WEEKS.forEach(w=>{
+    const card=document.createElement('div');card.className='week-card';
+    const doneTasks=w.tasks.filter((_,i)=>S.planTasks[w.n+'_'+i]).length;
+    const pct=w.tasks.length?Math.round(doneTasks/w.tasks.length*100):0;
+    totalTasks+=w.tasks.length;totalDone+=doneTasks;
+    const doneXP=w.tasks.reduce((s,t,i)=>s+(S.planTasks[w.n+'_'+i]?t.xp:0),0);
+    totalXP+=doneXP;
+
+    const tagsHTML=(tags)=>tags.map(t=>{const[cls,label]=TAG_MAP[t]||['tt',t];return `<span class="ttag ${cls}">${label}</span>`;}).join('');
+    const tasksHTML=w.tasks.map((t,i)=>{
+      const k=w.n+'_'+i,done=!!S.planTasks[k];
+      return `<li class="task-item${done?' done':''}" data-week="${w.n}" data-idx="${i}" data-xp="${t.xp}">
+        <div class="task-chk">${done?`<svg class="chk-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>`:'⠀'}</div>
+        <div class="task-cnt"><div class="task-txt">${t.txt}</div><div class="task-tags">${tagsHTML(t.tags)}</div></div>
+        <div class="task-xp">+${t.xp} XP</div>
+      </li>`;
+    }).join('');
+
+    card.innerHTML=`
+      <div class="week-hdr" data-wn="${w.n}">
+        <div class="wnum" style="background:${w.colL};color:${w.col}">W${w.n}</div>
+        <div class="winfo"><h3>${w.label}</h3><div class="wdates">${w.dates} 2026</div></div>
+        <div class="wside"><div class="wmini-bar"><div class="wmini-fill" style="background:${w.col};width:${pct}%"></div></div><span class="wpct">${pct}%</span></div>
+        <svg class="wchev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="week-body">
+        <div class="wfocus">ℹ️ <span><strong>Cel:</strong> ${w.focus}</span></div>
+        <ul class="task-list">${tasksHTML}</ul>
+      </div>`;
+    wc.appendChild(card);
+
+    // toggle week
+    card.querySelector('.week-hdr').addEventListener('click',()=>card.classList.toggle('open'));
+    // task toggle — addEventListener only (iOS-safe)
+    card.querySelectorAll('.task-chk').forEach(chk=>{
+      const handler=()=>togglePlanTask(chk);
+      chk.addEventListener('click',handler);
+      chk.addEventListener('touchend',e=>{e.preventDefault();handler();});
+    });
+  });
+  // update plan progress display
+  const pct=totalTasks?Math.round(totalDone/totalTasks*100):0;
+  document.getElementById('planPct').textContent=pct+'%';
+  document.getElementById('planBar').style.width=pct+'%';
+  document.getElementById('planMeta').textContent=totalDone+' z '+totalTasks+' zadań ukończonych';
+  document.getElementById('planXP').textContent='⭐ '+totalXP+' XP zdobyte';
+  S.planDone=totalDone;
+}
+
+function togglePlanTask(chkEl){
+  const li=chkEl.closest('.task-item');
+  const wn=parseInt(li.dataset.week),idx=parseInt(li.dataset.idx),xp=parseInt(li.dataset.xp);
+  const k=wn+'_'+idx,wasDone=!!S.planTasks[k];
+  if(wasDone){delete S.planTasks[k];}
+  else{S.planTasks[k]=true;showToast('+'+xp+' XP za plan! 🌟');addXP(xp,chkEl);
+    const total=WEEKS.reduce((s,w)=>s+w.tasks.length,0);
+    const done=Object.keys(S.planTasks).length;
+    if(done===total)setTimeout(()=>{showToast('🎉 Plan 100% ukończony!');launchConfetti();},700);
+  }
+  saveS();renderWeeks();checkBadges();
+}
+
+/* ═══════════ SKILL TREE ═══════════ */
+function isUnlocked(id){const n=NODES[id];if(!n)return false;return n.requires.every(r=>S.topicDone[r]);}
+function topicProgress(id){const qs=Q.filter(q=>q.t===id);if(!qs.length)return{done:0,total:0,pct:0};const done=qs.filter(q=>S.ans[q.id]).length;return{done,total:qs.length,pct:Math.round(done/qs.length*100)};}
+function checkTopicDone(id){const{pct}=topicProgress(id);const was=S.topicDone[id];S.topicDone[id]=pct>=60;if(!was&&S.topicDone[id])return true;return false;}
+
+function renderTree(){
+  const c=document.getElementById('treeContainer');c.innerHTML='';
+  TREE.forEach(layer=>{
+    const d=document.createElement('div');d.className='tree-layer';
+    d.innerHTML=`<div class="lv-hdr"><span class="lv-badge">Poz. ${layer.level}</span><span class="lv-title">${layer.label}</span></div>`;
+    const g=document.createElement('div');g.className='tree-nodes';
+    layer.nodes.forEach(node=>{
+      const unlocked=isUnlocked(node.id),prog=topicProgress(node.id),done=S.topicDone[node.id];
+      const el=document.createElement('div');
+      el.className=`skill-node lv${layer.level}${!unlocked?' locked':''}${done?' done':''}`;
+      el.innerHTML=`<div class="sn-ico">${node.ico}</div><div class="sn-name">${node.name}</div><div class="sn-sub">${node.sub}</div>${prog.total>0?`<div class="sn-prog"><div class="sn-fill" style="width:${prog.pct}%"></div></div><div style="font-size:9px;color:var(--muted);margin-top:3px;font-weight:800;">${prog.done}/${prog.total}</div>`:''} ${!unlocked?'<span class="sn-lock">🔒</span>':done?'<span class="sn-lock" style="color:var(--teal)">✓</span>':''}`;
+      if(unlocked){
+        const handler=()=>openTopic(node.id);
+        el.addEventListener('click',handler);
+        el.addEventListener('touchend',e=>{e.preventDefault();handler();});
+      }
+      g.appendChild(el);
+    });
+    d.appendChild(g);c.appendChild(d);
+  });
+}
+
+let currentTopic=null;
+function openTopic(id){
+  currentTopic=id;
+  const node=NODES[id],prog=topicProgress(id);
+  document.getElementById('topicHdr').innerHTML=`<h2>${node.ico} ${node.name}</h2><div class="meta">${node.sub} · ${prog.done}/${prog.total} zadań · ${prog.pct}%</div>`;
+  const qs=Q.filter(q=>q.t===id),list=document.getElementById('questionList');
+  list.innerHTML='';
+  if(!qs.length){list.innerHTML='<div class="empty-state"><div class="ico">🔨</div><p>Zadania wkrótce!</p></div>';return;}
+  qs.forEach(q=>renderQ(q,list,false));
+  document.getElementById('treeWrap').style.display='none';
+  document.getElementById('practiceWrap').style.display='block';
+}
+
+/* ═══════════ RENDER QUESTION ═══════════ */
+function renderQ(q,cont,inQuiz){
+  const locked=!!S.ans[q.id]&&!inQuiz,a=S.ans[q.id];
+  const card=document.createElement('div');card.className='qcrd';card.id='qc'+q.id;
+  const dl={easy:'Łatwe',medium:'Średnie',hard:'Trudne'}[q.d];
+  const dc={easy:'de',medium:'dm',hard:'dh'}[q.d];
+  const fbH=locked?`<div class="fb show ${a.ok?'okfb':'ngfb'}"><div class="ft">${a.ok?'✅ Dobrze!':'❌ Niestety...'}</div>${!a.ok?'<div>Poprawna: <strong>'+['A','B','C','D'][q.a]+') '+q.o[q.a]+'</strong></div>':''}<div class="fe">💡 ${q.e}</div></div>`:'';
+  card.innerHTML=`<div class="qmeta"><span class="qdiff ${dc}">${dl}</span><span class="qyr">CKE ${q.y}</span></div><div class="qtxt">${q.q}</div><div class="opts"></div>${fbH}`;
+  const optsDiv=card.querySelector('.opts');
+  q.o.forEach((o,i)=>{
+    const el=document.createElement('div');
+    let cls='opt';
+    if(locked){cls+=' dis';if(i===q.a)cls+=' ok';else if(a&&a.ch===i)cls+=' ng';}
+    el.className=cls;
+    el.innerHTML=`<div class="lt">${['A','B','C','D'][i]}</div><div>${o}</div>`;
+    if(!locked){
+      const handler=()=>inQuiz?qzPick(q.id,i):pick(q.id,i,el);
+      el.addEventListener('click',handler);
+      el.addEventListener('touchend',e=>{e.preventDefault();handler();});
+    }
+    optsDiv.appendChild(el);
+  });
+  cont.appendChild(card);
+}
+
+function disableOpts(card,correctIdx,chosenIdx){
+  card.querySelectorAll('.opt').forEach((el,i)=>{
+    const clone=el.cloneNode(true);clone.classList.add('dis');
+    if(i===correctIdx)clone.classList.add('ok');else if(i===chosenIdx)clone.classList.add('ng');
+    el.parentNode.replaceChild(clone,el);
+  });
+}
+
+function pick(qid,ch,triggerEl){
+  const q=Q.find(x=>x.id===qid);if(!q||S.ans[qid])return;
+  const ok=ch===q.a;S.ans[qid]={ok,ch};S.totalAnswered++;
+  if(ok){S.totalCorrect++;S.topicCorrect[q.t]=(S.topicCorrect[q.t]||0)+1;}
+  const xpGain=ok?NODES[q.t]?.xpVal||10:2;
+  addXP(xpGain,triggerEl);checkTopicDone(q.t);checkBadges();saveS();
+  const card=document.getElementById('qc'+qid);disableOpts(card,q.a,ch);
+  let fb=card.querySelector('.fb');if(!fb){fb=document.createElement('div');card.appendChild(fb);}
+  fb.className=`fb show ${ok?'okfb':'ngfb'}`;
+  fb.innerHTML=`<div class="ft">${ok?'✅ Dobrze! +'+xpGain+' XP':'❌ Niestety... +2 XP'}</div>${!ok?'<div>Poprawna: <strong>'+['A','B','C','D'][q.a]+') '+q.o[q.a]+'</strong></div>':''}<div class="fe">💡 ${q.e}</div>`;
+  if(currentTopic){const p=topicProgress(currentTopic),nd=NODES[currentTopic];document.getElementById('topicHdr').innerHTML=`<h2>${nd.ico} ${nd.name}</h2><div class="meta">${nd.sub} · ${p.done}/${p.total} zadań · ${p.pct}%</div>`;}
+  renderTree();
+}
+
+/* ═══════════ FLASHCARDS ═══════════ */
+let FC={qs:[],idx:0,known:0,flipped:false};
+
+function startFlashcards(){
+  // pick mix: some unseen, some wrong answers
+  const unseen=Q.filter(q=>!S.ans[q.id]);
+  const wrong=Q.filter(q=>S.ans[q.id]&&!S.ans[q.id].ok);
+  let pool=[...wrong,...unseen].sort(()=>Math.random()-.5).slice(0,20);
+  if(pool.length===0)pool=[...Q].sort(()=>Math.random()-.5).slice(0,20);
+  FC={qs:pool,idx:0,known:0,flipped:false};
+  document.getElementById('treeWrap').style.display='none';
+  document.getElementById('practiceWrap').style.display='none';
+  document.getElementById('flashWrap').classList.add('active');
+  document.getElementById('fcResult').style.display='none';
+  document.getElementById('fcBar').style.display='block';
+  document.getElementById('fcProg').style.display='block';
+  showFlashcard();
+}
+
+function showFlashcard(){
+  if(FC.idx>=FC.qs.length){showFCResult();return;}
+  const q=FC.qs[FC.idx];
+  FC.flipped=false;
+  const card=document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  document.getElementById('fcQ').textContent=q.q;
+  document.getElementById('fcA').textContent=['A','B','C','D'][q.a]+') '+q.o[q.a];
+  document.getElementById('fcE').textContent='💡 '+q.e;
+  document.getElementById('fcBtns').style.display='none';
+  document.getElementById('fcSkip').style.display='block';
+  const n=FC.qs.length;
+  document.getElementById('fcProg').textContent=(FC.idx+1)+' / '+n;
+  document.getElementById('fcBar').style.width=((FC.idx/n)*100)+'%';
+}
+
+function flipCard(){
+  if(FC.flipped)return;
+  FC.flipped=true;
+  document.getElementById('flashcard').classList.add('flipped');
+  document.getElementById('fcBtns').style.display='grid';
+  document.getElementById('fcSkip').style.display='none';
+}
+
+function fcAnswer(knew){
+  if(knew)FC.known++;
+  FC.idx++;showFlashcard();
+  if(knew)showToast('+5 XP — świetnie! ✨');addXP(knew?5:1,document.getElementById('flashcard'));saveS();
+}
+
+function showFCResult(){
+  document.getElementById('fcBar').style.display='none';
+  document.getElementById('fcProg').style.display='none';
+  document.getElementById('flashcard').style.display='none';
+  document.getElementById('fcBtns').style.display='none';
+  document.getElementById('fcSkip').style.display='none';
+  const res=document.getElementById('fcResult');
+  res.style.display='block';
+  const pct=FC.qs.length?Math.round(FC.known/FC.qs.length*100):0;
+  document.getElementById('fcResScore').textContent=FC.known+'/'+FC.qs.length;
+  document.getElementById('fcResMsg').textContent=pct>=80?'Świetnie! Znasz te wzory 🌟':pct>=50?'Dobry wynik! Powtórz resztę 💪':'Ćwicz dalej — powtórka czyni mistrza! 🔥';
+  if(pct>=80)launchConfetti();
+}
+
+function resetFlashcards(){
+  document.getElementById('flashcard').style.display='';
+  document.getElementById('fcBar').style.display='';
+  document.getElementById('fcProg').style.display='';
+  startFlashcards();
+}
+
+/* ═══════════ QUIZ ═══════════ */
+let QZstate={qs:[],idx:0,ans:[]};
+function startQuiz(){
+  QZstate.qs=[...Q].sort(()=>Math.random()-.5).slice(0,20);QZstate.idx=0;QZstate.ans=[];
+  document.getElementById('quizStart').style.display='none';document.getElementById('quizActive').style.display='block';document.getElementById('quizResults').style.display='none';
+  renderQZQ();
+}
+function renderQZQ(){
+  const q=QZstate.qs[QZstate.idx],n=QZstate.qs.length;
+  document.getElementById('qzProg').textContent=(QZstate.idx+1)+'/'+n;
+  document.getElementById('qzScore').textContent=QZstate.ans.filter(a=>a.ok).length+' pkt';
+  document.getElementById('qzBar').style.width=((QZstate.idx/n)*100)+'%';
+  document.getElementById('qzNext').disabled=true;
+  const c=document.getElementById('qzQ');c.innerHTML='';renderQ(q,c,true);
+}
+function qzPick(qid,ch){
+  const q=QZstate.qs[QZstate.idx];if(q.id!==qid)return;
+  const ok=ch===q.a;QZstate.ans.push({id:qid,ch,ok});
+  const card=document.getElementById('qc'+qid);disableOpts(card,q.a,ch);
+  let fb=card.querySelector('.fb');if(!fb){fb=document.createElement('div');card.appendChild(fb);}
+  fb.className=`fb show ${ok?'okfb':'ngfb'}`;
+  fb.innerHTML=`<div class="ft">${ok?'✅ Dobrze!':'❌ Niestety...'}</div>${!ok?'<div>Poprawna: <strong>'+['A','B','C','D'][q.a]+') '+q.o[q.a]+'</strong></div>':''}<div class="fe">💡 ${q.e}</div>`;
+  document.getElementById('qzScore').textContent=QZstate.ans.filter(a=>a.ok).length+' pkt';
+  document.getElementById('qzNext').disabled=false;
+  document.getElementById('qzNext').textContent=QZstate.idx>=QZstate.qs.length-1?'Zakończ ✓':'Następne →';
+}
+function quizNext(){
+  if(QZstate.ans.length<=QZstate.idx)return;
+  QZstate.idx++;
+  if(QZstate.idx>=QZstate.qs.length)showQZResults();else{renderQZQ();window.scrollTo({top:0,behavior:'smooth'});}
+}
+function showQZResults(){
+  document.getElementById('quizActive').style.display='none';document.getElementById('quizResults').style.display='block';
+  const pts=QZstate.ans.filter(a=>a.ok).length,n=QZstate.qs.length,pct=Math.round(pts/n*100);
+  if(pts===n){S.perfectQuiz=true;saveS();checkBadges();}
+  addXP(pts*15);
+  const msg=pct>=90?'🏆 Wynik Celujący!':pct>=75?'🎉 Bardzo dobrze!':pct>=60?'👍 Dobry wynik!':'💪 Ćwicz dalej!';
+  document.getElementById('qzFinal').textContent=pts+'/'+n;
+  document.getElementById('qzMsg').textContent=msg+' ('+pct+'%) · +'+pts*15+' XP';
+  const rev=document.getElementById('qzReview');
+  rev.innerHTML='<div style="font-family:Nunito,sans-serif;font-size:13px;font-weight:900;margin:14px 0 10px;">📋 Podsumowanie:</div>';
+  QZstate.ans.forEach((a,i)=>{
+    const q=QZstate.qs.find(x=>x.id===a.id),node=NODES[q.t];
+    const el=document.createElement('div');
+    el.style.cssText='border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card);';
+    el.innerHTML=`<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span style="font-size:11px;color:var(--muted);font-weight:800;">${i+1}.</span><span style="font-size:10px;background:var(--acc-l);color:var(--acc);padding:2px 7px;border-radius:10px;font-weight:800;">${node?.ico} ${node?.name}</span><span style="margin-left:auto;font-size:15px;">${a.ok?'✅':'❌'}</span></div><div style="font-size:13px;font-weight:700;font-family:Nunito,sans-serif;margin-bottom:3px;">${q.q}</div>${!a.ok?`<div style="font-size:12px;color:var(--err);">Twoja: ${['A','B','C','D'][a.ch]}) ${q.o[a.ch]}</div><div style="font-size:12px;color:var(--ok);">Poprawna: ${['A','B','C','D'][q.a]}) ${q.o[q.a]}</div>`:''}<div style="font-size:11px;color:var(--muted);margin-top:5px;background:var(--card2);padding:7px;border-radius:8px;">💡 ${q.e}</div>`;
+    rev.appendChild(el);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(pct>=80)launchConfetti();
+}
+function resetQuiz(){document.getElementById('quizStart').style.display='block';document.getElementById('quizActive').style.display='none';document.getElementById('quizResults').style.display='none';}
+
+/* ═══════════ TIPS ═══════════ */
+function renderTips(){
+  const list=document.getElementById('tipsList');list.innerHTML='';
+  TIPS.forEach(sec=>{
+    const h=document.createElement('div');h.className='tip-sec-hdr';h.textContent=sec.sec;list.appendChild(h);
+    sec.items.forEach(item=>{
+      const c=document.createElement('div');c.className='tipcrd';
+      c.innerHTML=`<h3>${item.h}</h3><code>${item.c}</code><p>✏️ ${item.e}</p>`;list.appendChild(c);
+    });
+  });
+}
+
+/* ═══════════ BADGES ═══════════ */
+function checkBadges(){
+  BADGE_DEFS.forEach(b=>{
+    if(!S.earnedBadges.includes(b.id)&&b.check(S)){S.earnedBadges.push(b.id);setTimeout(()=>showBadgeModal(b),400);}
+  });
+}
+function showBadgeModal(b){
+  document.getElementById('modalTitle').textContent='Odznaka zdobyta!';
+  document.getElementById('modalBody').innerHTML=`<span style="font-size:28px">${b.ico}</span><br><strong>${b.name}</strong><br>${b.desc}`;
+  document.getElementById('levelModal').classList.add('show');
+}
+function showLevelModal(lv){
+  document.getElementById('modalTitle').textContent='Poziom '+lv+' osiągnięty!';
+  document.getElementById('modalBody').textContent='Świetna robota! Nowe tematy się odblokować mogły!';
+  document.getElementById('levelModal').classList.add('show');
+}
+function renderBadges(){
+  const grid=document.getElementById('badgesGrid');grid.innerHTML='';
+  let earned=0;
+  BADGE_DEFS.forEach(b=>{
+    const e=S.earnedBadges.includes(b.id);if(e)earned++;
+    const card=document.createElement('div');card.className=`badge-card${e?' earned':' locked-b'}`;
+    card.innerHTML=`<div class="badge-ico">${b.ico}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById('badgePct').textContent=earned;
+}
+
+/* ═══════════ NAVIGATION ═══════════ */
+const TABS=['plan','cwicz','egzamin','wzory','odznaki'];
+function navTo(tab){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nitem').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+tab).classList.add('active');
+  document.getElementById('nav-'+tab).classList.add('active');
+  if(tab==='odznaki')renderBadges();
+  if(tab==='wzory')renderTips();
+  if(tab==='cwicz'){
+    // show tree if not in practice
+    if(document.getElementById('practiceWrap').style.display==='none'&&!document.getElementById('flashWrap').classList.contains('active')){
+      renderTree();
+    }
+  }
+  if(tab!=='cwicz')window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════ INIT ═══════════ */
+loadS();checkStreak();updateCountdown();updateXPBar();renderWeeks();renderTips();checkBadges();
+
+// theme
+const html=document.documentElement;
+let theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+html.setAttribute('data-theme',theme);
+document.getElementById('themeBtn').textContent=theme==='dark'?'☀️':'🌙';
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  theme=theme==='dark'?'light':'dark';
+  html.setAttribute('data-theme',theme);S.theme=theme;saveS();
+  document.getElementById('themeBtn').textContent=theme==='dark'?'☀️':'🌙';
+});
+
+// nav buttons
+TABS.forEach(tab=>{
+  const btn=document.getElementById('nav-'+tab);
+  btn.addEventListener('click',()=>navTo(tab));
+  btn.addEventListener('touchend',e=>{e.preventDefault();navTo(tab);});
+});
+
+// back from practice
+document.getElementById('backBtn').addEventListener('click',()=>{
+  document.getElementById('practiceWrap').style.display='none';
+  document.getElementById('treeWrap').style.display='block';
+  renderTree();
+});
+
+// flashcard events
+document.getElementById('startFlashBtn').addEventListener('click',startFlashcards);
+document.getElementById('startFlashBtn').addEventListener('touchend',e=>{e.preventDefault();startFlashcards();});
+document.getElementById('flashcard').addEventListener('click',flipCard);
+document.getElementById('flashcard').addEventListener('touchend',e=>{e.preventDefault();flipCard();});
+document.getElementById('fcNo').addEventListener('click',()=>fcAnswer(false));
+document.getElementById('fcNo').addEventListener('touchend',e=>{e.preventDefault();fcAnswer(false);});
+document.getElementById('fcYes').addEventListener('click',()=>fcAnswer(true));
+document.getElementById('fcYes').addEventListener('touchend',e=>{e.preventDefault();fcAnswer(true);});
+document.getElementById('fcSkip').addEventListener('click',()=>{FC.idx++;showFlashcard();});
+document.getElementById('fcSkip').addEventListener('touchend',e=>{e.preventDefault();FC.idx++;showFlashcard();});
+document.getElementById('fcResBtn').addEventListener('click',resetFlashcards);
+document.getElementById('fcResBtn').addEventListener('touchend',e=>{e.preventDefault();resetFlashcards();});
+
+// quiz
+document.getElementById('startQuizBtn').addEventListener('click',startQuiz);
+document.getElementById('qzNext').addEventListener('click',quizNext);
+document.getElementById('resetQuizBtn').addEventListener('click',resetQuiz);
+document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('levelModal').classList.remove('show'));
+</script>
+</body>
+</html>
